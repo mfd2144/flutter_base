@@ -1,0 +1,30 @@
+name: flutter_base
+
+packages:
+  - apps/**
+  - packages/**
+
+command:
+  bootstrap:
+    runPubGetInParallel: true
+
+scripts:
+  analyze:
+    run: melos exec -- flutter analyze
+    description: Run flutter analyze on all packages
+
+  test:
+    run: melos exec --dir-exists=test -- flutter test
+    description: Run tests on all packages
+
+  gen:
+    run: melos exec --dir-exists=lib -- dart run build_runner build --delete-conflicting-outputs
+    description: Run build_runner on all packages
+
+  gen:watch:
+    run: melos exec --dir-exists=lib -- dart run build_runner watch --delete-conflicting-outputs
+    description: Watch and rebuild generated files
+
+  clean:
+    run: melos exec -- flutter clean
+    description: Clean all packages
